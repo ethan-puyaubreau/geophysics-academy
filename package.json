@@ -1,0 +1,21 @@
+{
+  "name": "earth-mechanics-academy",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Khan Academy-style study site for geophysical mechanics and dynamics. Static site; Node is only used for checks.",
+  "scripts": {
+    "check": "node scripts/check-content.js",
+    "check:strict": "node scripts/check-content.js --strict",
+    "check:self-test": "node scripts/check-content.js --self-test",
+    "smoke": "node scripts/smoke-test.js",
+    "smoke:quick": "node scripts/smoke-test.js --quick",
+    "build": "./scripts/build-pages.sh",
+    "serve": "python3 -m http.server 8800"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

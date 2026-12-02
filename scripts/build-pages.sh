@@ -13,7 +13,8 @@ split=$(grep -n -m1 '^<header' index.html | cut -d: -f1)
   echo '<!doctype html>'
   echo '<html lang="en">'
   echo '<head>'
-  echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
+  # index.html carries its own viewport meta (it is also served as is); add one only if it is missing.
+  grep -q 'name="viewport"' index.html || echo '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
   head -n $((split - 1)) index.html
   echo '</head>'
   echo '<body>'
